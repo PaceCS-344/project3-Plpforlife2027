@@ -162,8 +162,9 @@ ul { list-style: none; }
 .projects-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 19rem); gap: 1.5rem; }
 .project-stage { background: var(--panel); border-radius: 8px; overflow: hidden; }
 .project-screen { position: relative; }
-.project-screen canvas, .project-list canvas { display: block; width: 100%; height: auto; image-rendering: pixelated; }
-.project-screen canvas { max-height: max(48svh, 14rem); object-fit: cover; }
+.project-screen img, .project-screen canvas, .project-list canvas { display: block; width: 100%; height: auto; image-rendering: pixelated; }
+.project-screen img, .project-screen canvas { max-height: max(48svh, 14rem); object-fit: cover; }
+.project-screen img { image-rendering: auto; }
 .project-screen::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(0deg, #0000001f 0 1px, transparent 1px 4px); }
 .project-info { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem 2.5rem; min-height: 11.5rem; padding: 1.25rem clamp(1.25rem, 2.5vw, 2rem); }
 .project-title { margin-bottom: .5rem; font: 500 clamp(1.25rem, 2.2vw, 1.75rem)/1.15 var(--display); letter-spacing: -.02em; }

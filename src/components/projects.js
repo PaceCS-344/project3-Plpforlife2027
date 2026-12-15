@@ -2,6 +2,7 @@ import { useRef, useState } from "react";
 import useAnimation from "../useAnimation";
 import { scenes, WIDTH, HEIGHT } from "../scenes";
 
+// Set image to show a real screenshot in place of the animated scene.
 const PROJECTS = [
   {
     title: "SkyHop Adventure",
@@ -9,6 +10,8 @@ const PROJECTS = [
     tech: ["Unity", "C#", "2D Game Dev"],
     github: "",
     live: "https://bennyliza20.itch.io/skyhop-adventure",
+    image: "",
+    category: "Programming",
     scene: "skyhop",
   },
   {
@@ -17,6 +20,8 @@ const PROJECTS = [
     tech: ["Unity", "C#", "2D Game Dev"],
     github: "",
     live: "https://bennyliza20.itch.io/mash-n-dash",
+    image: "",
+    category: "Programming",
     scene: "mash",
   },
   {
@@ -25,14 +30,18 @@ const PROJECTS = [
     tech: ["Unity", "C#", "2D Game Dev"],
     github: "",
     live: "https://bennyliza20.itch.io/discretedreamsdraft",
+    image: "",
+    category: "Programming",
     scene: "dreams",
   },
   {
-    title: "Sprout Escape",
-    description: "A 2D Unity game where you help a sprout escape through challenging levels full of obstacles and puzzles.",
+    title: "Sprout's Forest Escape",
+    description: "A Unity 2D platformer where players collect three keys to escape a mysterious forest before a corruption timer runs out. Features enemy AI, multiple levels, and a JSON-based save system.",
     tech: ["Unity", "C#", "2D Game Dev"],
     github: "",
     live: "https://bennyliza20.itch.io/finalsproutescape",
+    image: "",
+    category: "Unity",
     scene: "sprout",
   },
   {
@@ -41,6 +50,8 @@ const PROJECTS = [
     tech: ["Unity", "C#", "2D Game Dev"],
     github: "",
     live: "https://bennyliza20.itch.io/spacezone",
+    image: "",
+    category: "Programming",
     scene: "space",
   },
   {
@@ -49,6 +60,8 @@ const PROJECTS = [
     tech: ["Java", "OOP", "GitHub"],
     github: "",
     live: "",
+    image: "",
+    category: "Programming",
     scene: "vending",
   },
 ];
@@ -113,7 +126,9 @@ export default function Projects() {
         <div className="projects-layout">
           <div className="project-stage" role="tabpanel" id="project-panel" aria-labelledby={`project-tab-${selected}`}>
             <div className="project-screen">
-              <Scene key={project.scene} name={project.scene} />
+              {project.image
+                ? <img src={project.image} alt={`${project.title} screenshot`} />
+                : <Scene key={project.scene} name={project.scene} />}
             </div>
             <div className="project-info">
               <div>
@@ -124,7 +139,9 @@ export default function Projects() {
               {(project.live || project.github) && (
                 <div className="project-links">
                   {project.live && (
-                    <a href={project.live} target="_blank" rel="noreferrer" className="btn btn-primary">Play Game</a>
+                    <a href={project.live} target="_blank" rel="noreferrer" className="btn btn-primary">
+                      {project.tech.includes("Unity") ? "Play Game" : "View on itch.io"}
+                    </a>
                   )}
                   {project.github && (
                     <a href={project.github} target="_blank" rel="noreferrer" className="btn btn-outline">GitHub</a>
