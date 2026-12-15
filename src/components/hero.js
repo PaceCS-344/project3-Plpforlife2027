@@ -1,3 +1,5 @@
+import BlackHole from "./blackHole";
+
 export default function Hero() {
   const scrollTo = (id) => {
     const el = document.getElementById(id);
@@ -6,9 +8,8 @@ export default function Hero() {
 
   return (
     <section className="hero">
-      <div className="hero-overlay" aria-hidden="true" />
+      <BlackHole />
       <div className="hero-content">
-        <p className="hero-greeting">Hi, I'm</p>
         <h1 className="hero-name">Benny Lizardo</h1>
         <p className="hero-title">Game Development Student at Pace University</p>
         <p className="hero-sub">Game Developer · Web Developer · Problem Solver</p>
